@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-30T09:04:15.722Z",
+  "generatedAt": "2026-12-01T09:03:44.726Z",
   "rangeStart": "2026-01-01",
-  "rangeEnd": "2026-11-01",
+  "rangeEnd": "2026-12-01",
   "names": {
     "claire": "Claire",
     "parent2": "Mat"
@@ -96,11 +96,20 @@
       "totalDays": 31,
       "clairePct": 54.8,
       "parent2Pct": 45.2
+    },
+    {
+      "month": "2026-11",
+      "claire": 15,
+      "parent2": 15,
+      "unassigned": 0,
+      "totalDays": 30,
+      "clairePct": 50,
+      "parent2Pct": 50
     }
   ],
   "totals": {
-    "claire": 153,
-    "parent2": 151,
+    "claire": 168,
+    "parent2": 166,
     "unassigned": 0,
     "clairePct": 50.3,
     "parent2Pct": 49.7
