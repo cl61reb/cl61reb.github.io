@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Preview only: remove the next line when the real site goes live. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>My Homes: how many sleeps until they swap?</title>
+<meta name="description" content="A gentle iPhone and iPad app that shows children with two homes whose house it is tonight. No tracking, no adverts, pay once.">
+<meta name="theme-color" content="#121238">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121238'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffe89e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="tonight" id="tonight">
+  <svg class="stars" aria-hidden="true"></svg>
+  <div class="wrap">
+    <p class="brand">My Homes, coming soon to iPhone and iPad</p>
+    <h1>Whose house tonight?</h1>
+    <p class="lead">For children with two homes, My Homes answers the question in one picture: where they are sleeping, and how many sleeps until they swap.</p>
+    <div class="moonbox">
+      <button class="moon" id="moon" type="button" aria-describedby="hint"><span id="count">3</span><span class="sr"> sleeps. Go to the next night.</span></button>
+      <button class="hear" id="hear" type="button" aria-label="Hear it read aloud" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6.2a8.2 8.2 0 0 1 0 11.6"/></svg></button>
+    </div>
+    <div aria-live="polite">
+      <p class="sleeps" id="sleeps">sleeps at Mum's</p>
+      <p class="then" id="then">Then Dad's</p>
+    </div>
+    <p class="hint" id="hint">Tap the moon. Each tap is one sleep.</p>
+  </div>
+  <div class="hill">
+    <div class="houses" aria-hidden="true">
+      <div class="house on" id="h0"><svg viewBox="0 0 100 94" aria-hidden="true"><path d="M50 0 100 40H0Z" fill="#9d7bf0"/><path d="M11 40h78v46a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8Z" fill="#fff3e2"/><circle class="win" cx="50" cy="67" r="21"/><text x="50" y="68" font-size="27" text-anchor="middle" dominant-baseline="central">🦊</text></svg></div>
+      <div class="house" id="h1"><svg viewBox="0 0 100 94" aria-hidden="true"><path d="M50 0 100 40H0Z" fill="#2ea1a5"/><path d="M11 40h78v46a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8Z" fill="#fff3e2"/><circle class="win" cx="50" cy="67" r="21"/><text x="50" y="68" font-size="27" text-anchor="middle" dominant-baseline="central">🐻</text></svg></div>
+    </div>
+    <div class="wrap"><ol class="week" id="week" aria-label="The next seven nights"></ol></div>
+  </div>
+</section>
+
+<section class="promises" aria-label="Our promises">
+  <div class="wrap">
+    <div class="promise"><h2>Made for your child</h2><p>Big pictures, one number and a voice that reads it aloud. It answers your child's question, on your child's own iPad or iPhone. You set it up once, behind a grown ups lock.</p></div>
+    <div class="promise"><h2>No tracking. None.</h2><p>No adverts, no accounts and nothing watching what your child does. We never ask for their name or age. The schedule stays on their device and in its own backup, and we can't see it.</p></div>
+    <div class="promise"><h2>Pay once. 99p.</h2><p>Everything is free for 14 days. After that it's a single payment, and never a subscription. If you decide not to buy it, your child's screen still carries on counting.</p></div>
+  </div>
+</section>
+
+<section class="child">
+  <div class="wrap two">
+    <div>
+      <h2>It answers the things children ask</h2>
+      <dl class="asks">
+        <dt>"How many more sleeps?"</dt><dd>The moon counts down a night at a time, in the app and on the Home Screen.</dd>
+        <dt>"What does it say?"</dt><dd>One tap reads it aloud, for children who aren't reading yet.</dd>
+        <dt>"Is it my birthday soon?"</dt><dd>They can swipe to birthdays, holidays and Christmas, and see whose house they'll be at.</dd>
+        <dt>"Is it tomorrow?"</dt><dd>If you'd like it to, a gentle message says so the evening before a swap, so it's never a surprise.</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="phone" id="phone" role="img" aria-label="The app showing 9 sleeps until My birthday, at Dad's">
+        <svg class="stars" aria-hidden="true"></svg>
+        <div class="deco" id="deco"></div>
+        <div class="ground"></div>
+        <div class="big">9</div>
+        <p class="cap">sleeps until My birthday</p>
+        <p class="sub">You'll be at Dad's</p>
+        <div class="cake"><span>🎂</span><svg viewBox="0 0 100 94" aria-hidden="true"><path d="M50 0 100 40H0Z" fill="#2ea1a5"/><path d="M11 40h78v46a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8Z" fill="#fff3e2"/><circle class="win" cx="50" cy="67" r="21" fill="#ffd159"/><text x="50" y="68" font-size="27" text-anchor="middle" dominant-baseline="central">🐻</text></svg></div>
+      </div>
+      <fieldset class="pick" id="pick"><legend>Your child picks their own picture. Try one.</legend><div></div></fieldset>
+    </div>
+  </div>
+</section>
+
+<section class="parent">
+  <div class="wrap">
+    <h2>You set it up in a few minutes</h2>
+    <p>It lives on your child's device and works even if only one of you uses it. There's nothing for the other parent to sign up to.</p>
+    <ol class="steps">
+      <li><h3>Name the two homes</h3><p>Mum and Dad, Mummy and Mama, Daddy and Nana. Use whatever your child says, and give each home a friendly picture.</p>
+        <div class="names"><span><b>🦊</b>Mum's</span><span><b>🐻</b>Dad's</span></div></li>
+      <li><h3>Choose your pattern</h3><p>Nine common patterns are ready to go, or you can tap out your own.</p>
+        <div class="strip-name">A week each</div><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i></div><div class="strip-name">5, 5, 2, 2</div><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i></i><i></i><i class=d></i><i class=d></i></div><div class="strip-name">Every other weekend</div><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=d></i><i class=d></i></div></li>
+      <li><h3>Swap a night when life happens</h3><p>Tap any night to move it, or move a whole holiday at once. The countdown changes to match.</p>
+        <div class="swap" role="img" aria-label="A week of nights with one swapped to the other home"><span>🐻</span><span>🐻</span><span class="m">🦊</span><span>🐻</span><span>🐻</span><span>🐻</span><span>🐻</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="sunrise" aria-hidden="true"></div>
+
+<section class="why light">
+  <div class="wrap"><div class="letter">
+    <h2>Why I made this</h2>
+    <p>My Homes began as something for my own family.</p>
+    <p>When children have two homes, "whose house tonight?" is a small question that can carry a lot. They might be excited, or missing someone, or wondering whether teddy is in the right bag. Mostly, they just want to know what happens next.</p>
+    <p>I wanted my children to be able to find that out for themselves, whenever they wondered, without having to ask. I looked at apps for separated parents and found plenty for the grown ups: messages, expenses, records. I wanted something small and kind that belonged to the children.</p>
+    <p>So I made it. And if it could help at our house, I thought it might help at yours.</p>
+    <p>That's also why it's simple, why it costs less than a cup of tea, and why it doesn't collect anything. I built it the way I'd want an app to be on my own child's iPad.</p>
+    <p>If you're in the early days of all this, I hope it makes one part of the week a little easier. You're doing better than you think.</p>
+    <p class="sign">From one parent to another</p>
+  </div></div>
+</section>
+
+<section class="answers light">
+  <div class="wrap">
+    <h2>Things parents ask</h2>
+    <details><summary>When can I get it?</summary><p>It's being finished now for iPhone and iPad. The App Store link will appear here when it's ready.</p></details>
+    <details><summary>Does the other parent need it too?</summary><p>No. It's useful with just one of you setting it up. If your child has a device at each home, each one is set up separately, so a swap needs changing on both.</p></details>
+    <details><summary>What happens after 14 days?</summary><p>Nothing is charged automatically. Your child can still see their sleeps and any special days you've added. Changing the schedule, adding special days and using the widgets need the one payment of 99p.</p></details>
+    <details><summary>What if my children have different schedules?</summary><p>Each device holds one schedule, so children who follow the same pattern can share, and children who don't will need a device each.</p></details>
+    <details><summary>Which ages is it for?</summary><p>It suits children from about 4 to 9. Younger ones can use the pictures and the voice, and older ones can read it themselves.</p></details>
+    <details><summary>How do I get help?</summary><p>Email us and a real person will reply. The address will be added here before launch.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <p><strong>My Homes</strong></p>
+  <p>No tracking, no adverts, pay once. This page has no cookies or trackers either.</p>
+  <p><a href="privacy.html">Privacy policy</a></p>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
