@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Preview only: remove the next line when the real site goes live. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Don't say it! A picture guessing game for the car</title>
+<meta name="description" content="A picture guessing game for car journeys, for children aged about 4 to 9. Describe the picture without saying the word. No tracking, no adverts, pay once.">
+<meta name="theme-color" content="#121238">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="tonight" id="top">
+  <svg class="stars" aria-hidden="true"></svg>
+  <div class="wrap">
+    <p class="brand"><img src="icon-192.png" alt="" width="56" height="56">Don't say it!, coming soon to iPhone and iPad</p>
+    <h1>Describe it. Don't say it!</h1>
+    <p class="lead">A picture guessing game for car journeys. One player sees a picture, hides it in the garage, and describes it without saying the word. Everyone else guesses.</p>
+
+    <div class="game" id="game">
+      <p class="say" id="say" aria-live="polite">Fox's turn!</p>
+      <div class="garage" aria-hidden="true">
+        <div class="roof"><span class="chimney"></span><span class="window"><img src="pics/avatar-fox.svg" alt=""></span></div>
+        <div class="wall"><div class="bay">
+          <div class="thing" id="thing"><img id="pic" src="pics/pizza.svg" alt=""><b id="word">pizza</b></div>
+          <div class="door" id="door"><i class="glass"><u></u><u></u><u></u><u></u></i><span class="sign" id="sign">?</span><i class="handle"></i></div>
+        </div></div>
+      </div>
+      <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+      <div class="buttons" id="buttons"></div>
+      <p class="sr" id="seen" aria-live="polite"></p>
+    </div>
+    <p class="hint">Have a go. In the app, only the player whose turn it is looks.</p>
+  </div>
+  <div class="hill"></div>
+</section>
+
+<section class="promises" aria-label="Our promises">
+  <div class="wrap">
+    <div class="promise"><h2>No reading needed</h2><p>Big pictures, big buttons and a voice that says whose turn it is. Children who can't read yet can play, and older ones can choose the tricky pictures.</p></div>
+    <div class="promise"><h2>No tracking. None.</h2><p>No adverts, no accounts and nothing watching what anyone does. Names are optional and stay on the device. It works with no signal, so it's ready for the motorway.</p></div>
+    <div class="promise"><h2>Pay once. 99p.</h2><p>Play together free for 14 days. After that it's a single payment, never a subscription. If you decide not to buy it, one player can carry on playing.</p></div>
+  </div>
+</section>
+
+<section class="child">
+  <div class="wrap two">
+    <div>
+      <h2>How a turn works</h2>
+      <ol class="turn">
+        <li><b>Surprise!</b> or <b>Pick</b>. A picture appears, just for the player whose turn it is.</li>
+        <li><b>Hide!</b> The garage door rolls down over it.</li>
+        <li>Describe it, but don't say what it is. Hold <b>Peek</b> for a quick look, and the door shuts again when you let go.</li>
+        <li><b>Got it!</b> The door flies up, the stars burst out, and whoever guessed wins a star.</li>
+        <li>Nobody got it? <b>Show me</b> reveals it, with no star.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Twelve animals to be</h2>
+      <p>Each player picks an animal and, if they like, a name. Their animal looks out of the garage window on their turn, and the sky turns their colour.</p>
+      <ul class="animals" aria-label="The animals: fox, bear, panda, rabbit, lion, tiger, dog, cat, frog, penguin, unicorn and koala"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="parent">
+  <div class="wrap">
+    <h2>A level for everyone in the car</h2>
+    <p>Each player chooses their own level, so a four year old and a grown up can play the same game.</p>
+    <div class="levels">
+      <div><h3>Easy</h3><p>148 pictures for ages 4 to 6. Things they know: animals, food, vehicles, toys.</p><div class="row" id="easy"></div></div>
+      <div><h3>Tricky</h3><p>114 pictures for ages 7 and up, and grown ups. Harder to describe without giving it away.</p><div class="row" id="tricky"></div></div>
+    </div>
+    <p class="small">No picture comes up twice for a player until they've had every one at their level.</p>
+  </div>
+</section>
+
+<div class="sunrise" aria-hidden="true"></div>
+
+<section class="answers light">
+  <div class="wrap">
+    <h2>Things parents ask</h2>
+    <details><summary>When can I get it?</summary><p>It's being finished now for iPhone and iPad. The App Store link will appear here when it's ready.</p></details>
+    <details><summary>How many can play?</summary><p>Two to six players take turns, each with their own animal, level and stars. One player can also play with the grown ups guessing.</p></details>
+    <details><summary>What happens after 14 days?</summary><p>Nothing is charged automatically. One player can keep playing for free. Playing with more than one person needs the one payment of 99p.</p></details>
+    <details><summary>Does it need the internet?</summary><p>No. Every picture is inside the app, so it works in tunnels, on ferries and in the middle of nowhere.</p></details>
+    <details><summary>Will it say the answer out loud?</summary><p>Never while it's hidden. The voice says whose turn it is and what to do, and only says the picture once everyone can see it. You can turn talking off.</p></details>
+    <details><summary>Which ages is it for?</summary><p>About 4 to 9, and the grown ups in the front. Easy pictures suit 4 to 6 year olds, and Tricky suits everyone older.</p></details>
+    <details><summary>How do I get help?</summary><p>Email us and a real person will reply. The address will be added here before launch.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <p><strong>Don't say it!</strong></p>
+  <p>No tracking, no adverts, pay once. This page has no cookies or trackers either.</p>
+  <p>Pictures: Microsoft Fluent Emoji, <a href="pics/LICENSE.txt">MIT licence</a>.</p>
+  <p><a href="privacy.html">Privacy policy</a></p>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
