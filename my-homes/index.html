@@ -15,7 +15,8 @@
 <body>
 <main>
 <section class="tonight" id="tonight">
-  <svg class="stars" aria-hidden="true"></svg>
+  <svg class="stars twinkly" aria-hidden="true"></svg>
+  <div class="shoot" id="shoot" aria-hidden="true"></div>
   <div class="wrap">
     <p class="brand"><img src="icon-192.png" alt="" width="56" height="56">My Homes, coming soon to iPhone and iPad</p>
     <h1>Whose house tonight?</h1>
@@ -28,12 +29,14 @@
       <p class="sleeps" id="sleeps">sleeps at Mum's</p>
       <p class="then" id="then">Then Dad's</p>
     </div>
-    <p class="hint" id="hint">Tap the moon. Each tap is one sleep.</p>
+    <p class="hint" id="hint">Tap the moon. Each tap is one sleep.<span class="moving"> Tap the sky for a shooting star.</span></p>
   </div>
+  <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="hill">
     <div class="houses" aria-hidden="true">
-      <div class="house on" id="h0"><svg viewBox="0 0 100 94" aria-hidden="true"><path d="M50 0 100 40H0Z" fill="#9d7bf0"/><path d="M11 40h78v46a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8Z" fill="#fff3e2"/><circle class="win" cx="50" cy="67" r="21"/><text x="50" y="68" font-size="27" text-anchor="middle" dominant-baseline="central">🦊</text></svg></div>
-      <div class="house" id="h1"><svg viewBox="0 0 100 94" aria-hidden="true"><path d="M50 0 100 40H0Z" fill="#2ea1a5"/><path d="M11 40h78v46a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8Z" fill="#fff3e2"/><circle class="win" cx="50" cy="67" r="21"/><text x="50" y="68" font-size="27" text-anchor="middle" dominant-baseline="central">🐻</text></svg></div>
+      <div class="house on" id="h0"><i class="glow"></i><b class="zs"><i>z</i><i>z</i><i>z</i></b><b class="smoke"><i></i><i></i><i></i><i></i></b><svg viewBox="0 0 100 94" aria-hidden="true"><rect x="64" y="6" width="11" height="26" rx="2" fill="#9d7bf0"/><path d="M50 0 100 40H0Z" fill="#9d7bf0"/><path d="M11 40h78v46a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8Z" fill="#fff3e2"/><circle class="win" cx="50" cy="67" r="21"/><text x="50" y="68" font-size="27" text-anchor="middle" dominant-baseline="central">🦊</text></svg></div>
+      <div class="house" id="h1"><i class="glow"></i><b class="zs"><i>z</i><i>z</i><i>z</i></b><b class="smoke"><i></i><i></i><i></i><i></i></b><svg viewBox="0 0 100 94" aria-hidden="true"><rect x="64" y="6" width="11" height="26" rx="2" fill="#2ea1a5"/><path d="M50 0 100 40H0Z" fill="#2ea1a5"/><path d="M11 40h78v46a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8Z" fill="#fff3e2"/><circle class="win" cx="50" cy="67" r="21"/><text x="50" y="68" font-size="27" text-anchor="middle" dominant-baseline="central">🐻</text></svg></div>
+      <button class="car" id="car" type="button" tabindex="-1" aria-hidden="true" hidden><svg viewBox="0 0 100 75"><path d="M19 46V33a18 18 0 0 1 18-18h18a26 26 0 0 1 26 26v5Z" fill="var(--car)"/><path d="M25 46V35a13 13 0 0 1 13-13h16a20 20 0 0 1 20 20v4Z" fill="#bde0fc"/><rect y="43" width="100" height="22" rx="11" fill="var(--car)"/><circle cx="91" cy="53" r="4.5" fill="#ffe89e"/><g class="wheel"><circle cx="28" cy="64" r="11" fill="#292936"/><circle cx="28" cy="64" r="6" fill="#d9d9d9"/><rect x="26.8" y="59" width="2.4" height="10" rx="1.2" fill="#8c8c8c"/></g><g class="wheel"><circle cx="72" cy="64" r="11" fill="#292936"/><circle cx="72" cy="64" r="6" fill="#d9d9d9"/><rect x="70.8" y="59" width="2.4" height="10" rx="1.2" fill="#8c8c8c"/></g></svg></button>
     </div>
     <div class="wrap"><ol class="week" id="week" aria-label="The next seven nights"></ol></div>
   </div>
@@ -41,7 +44,7 @@
 
 <section class="promises" aria-label="Our promises">
   <div class="wrap">
-    <div class="promise"><h2>Made for your child</h2><p>Big pictures, one number and a voice that reads it aloud. It answers your child's question, on your child's own iPad or iPhone. You set it up once, behind a grown ups lock.</p></div>
+    <div class="promise"><h2>Made for your child</h2><p>Big pictures, one number and a voice that reads it aloud. It answers your child's question, on your child's own iPad or iPhone. You set it up once, behind a quick times table question that only a grown up will answer.</p></div>
     <div class="promise"><h2>No tracking. None.</h2><p>No adverts, no accounts and nothing watching what your child does. We never ask for their name or age. The schedule stays on their device and in its own backup, and we can't see it.</p></div>
     <div class="promise"><h2>Pay once. 99p.</h2><p>Everything is free for 14 days. After that it's a single payment, and never a subscription. If you decide not to buy it, your child's screen still carries on counting.</p></div>
   </div>
@@ -56,20 +59,20 @@
         <dt>"What does it say?"</dt><dd>One tap reads it aloud, for children who aren't reading yet.</dd>
         <dt>"Is it my birthday soon?"</dt><dd>They can swipe to birthdays, holidays and Christmas, and see whose house they'll be at.</dd>
         <dt>"Can my birthday go on my Home Screen?"</dt><dd>Yes. Each widget can count the sleeps at this house, or down to one special day, such as a birthday or Christmas. They can have one of each.</dd>
+        <dt>"Is the moon moving?"</dt><dd>Gently. Stars twinkle, faint clouds drift past the moon, and sleepy z's float up from tonight's house. On the last night before a swap, a little car drives over to the next home and parks. On a special day there's confetti. It all keeps still when Reduce Motion is on, and the widgets stay still too.</dd>
         <dt>"Is it tomorrow?"</dt><dd>If you'd like it to, a gentle message says so the evening before a swap, so it's never a surprise.</dd>
       </dl>
     </div>
     <div>
       <div class="phone" id="phone" role="img" aria-label="The app showing 9 sleeps until My birthday, at Dad's">
-        <svg class="stars" aria-hidden="true"></svg>
-        <div class="deco" id="deco"></div>
+        <svg class="stars twinkly" aria-hidden="true"></svg>
         <div class="ground"></div>
         <div class="big">9</div>
         <p class="cap">sleeps until My birthday</p>
         <p class="sub">You'll be at Dad's</p>
-        <div class="cake"><span>🎂</span><svg viewBox="0 0 100 94" aria-hidden="true"><path d="M50 0 100 40H0Z" fill="#2ea1a5"/><path d="M11 40h78v46a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8Z" fill="#fff3e2"/><circle class="win" cx="50" cy="67" r="21" fill="#ffd159"/><text x="50" y="68" font-size="27" text-anchor="middle" dominant-baseline="central">🐻</text></svg></div>
+        <div class="cake"><span>🎂</span><svg viewBox="0 0 100 94" aria-hidden="true"><rect x="64" y="6" width="11" height="26" rx="2" fill="#2ea1a5"/><path d="M50 0 100 40H0Z" fill="#2ea1a5"/><path d="M11 40h78v46a8 8 0 0 1-8 8H19a8 8 0 0 1-8-8Z" fill="#fff3e2"/><circle class="win" cx="50" cy="67" r="21" fill="#ffd159"/><text x="50" y="68" font-size="27" text-anchor="middle" dominant-baseline="central">🐻</text></svg></div>
       </div>
-      <fieldset class="pick" id="pick"><legend>Your child picks their own picture. Try one.</legend><div></div></fieldset>
+      <fieldset class="pick" id="pick"><legend>Your child picks their own background colour. Try one.</legend><div></div></fieldset>
     </div>
   </div>
 </section>
@@ -111,6 +114,7 @@
     <h2>Things parents ask</h2>
     <details><summary>When can I get it?</summary><p>It's being finished now for iPhone and iPad. The App Store link will appear here when it's ready.</p></details>
     <details><summary>Does the other parent need it too?</summary><p>No. It's useful with just one of you setting it up. If your child has a device at each home, each one is set up separately, so a swap needs changing on both.</p></details>
+    <details><summary>How do you keep little fingers out of the settings?</summary><p>Before the settings open, the app asks a times table question, from the 2 to 6 times tables. It comes in a box that looks like the rest of the app, with its own big number keys, so the keyboard never covers the question. It's a gentle lock rather than a password.</p></details>
     <details><summary>What happens after 14 days?</summary><p>Nothing is charged automatically. Your child can still see their sleeps and any special days you've added. Changing the schedule, adding special days and using the widgets need the one payment of 99p.</p></details>
     <details><summary>Which special days can I add?</summary><p>Any you like. Christmas, New Year, Valentine's Day, Mother's Day, Easter, Father's Day, Halloween and Bonfire Night are ready to add with one tap, using the UK dates. You can add your own too, such as a birthday or a holiday, either once or every year. Your child sees the next six, and you can choose whether each one shows whose house they'll be at.</p></details>
     <details><summary>What if my children have different schedules?</summary><p>Each device holds one schedule, so children who follow the same pattern can share, and children who don't will need a device each.</p></details>
