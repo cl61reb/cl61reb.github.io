@@ -7,36 +7,48 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <title>Don't say it! A picture guessing game for the car</title>
 <meta name="description" content="A picture guessing game for car journeys, for children aged about 4 to 9. Describe the picture without saying the word. No tracking, no adverts, pay once.">
-<meta name="theme-color" content="#121238">
+<meta name="theme-color" content="#216bd1">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-<section class="tonight" id="top">
-  <svg class="stars" aria-hidden="true"></svg>
+<section class="trip" id="top">
+  <div class="sky" aria-hidden="true">
+    <span class="sun"></span>
+    <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i>
+  </div>
   <div class="wrap">
     <p class="brand"><img src="icon-192.png" alt="" width="56" height="56">Don't say it!, coming soon to iPhone and iPad</p>
     <h1>Describe it. Don't say it!</h1>
-    <p class="lead">A picture guessing game for car journeys. One player sees a picture, hides it in the garage, and describes it without saying the word. Everyone else guesses.</p>
+    <p class="lead">A picture guessing game for car journeys. One player sees a picture, pulls the blind down over it, and describes it without saying the word. Everyone else guesses.</p>
 
     <div class="game" id="game">
       <p class="say" id="say" aria-live="polite">Fox's turn!</p>
-      <div class="garage" aria-hidden="true">
-        <div class="roof"><span class="chimney"></span><span class="window"><img src="pics/avatar-fox.svg" alt=""></span></div>
-        <div class="wall"><div class="bay">
-          <div class="thing" id="thing"><img id="pic" src="pics/pizza.svg" alt=""><b id="word">pizza</b></div>
-          <div class="door" id="door"><i class="glass"><u></u><u></u><u></u><u></u></i><span class="sign" id="sign">?</span><i class="handle"></i></div>
-        </div></div>
+      <div class="van" aria-hidden="true">
+        <div class="luggage"><i class="case"></i><i class="bag"></i><i class="rack"></i></div>
+        <div class="body">
+          <div class="pane">
+            <div class="thing" id="thing"><img id="pic" src="pics/pizza.svg" alt=""><b id="word">pizza</b></div>
+            <div class="blind" id="blind"><span class="sign" id="sign">?</span></div>
+          </div>
+          <div class="cab"><img id="driver" src="pics/avatar-fox.svg" alt=""></div>
+          <i class="handle"></i><i class="headlight"></i>
+        </div>
+        <i class="wheel back"></i><i class="wheel front"></i>
       </div>
       <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+  <div class="verge">
+    <div class="wrap">
       <div class="buttons" id="buttons"></div>
       <p class="sr" id="seen" aria-live="polite"></p>
+      <p class="hint">Have a go. In the app, only the player whose turn it is looks.</p>
     </div>
-    <p class="hint">Have a go. In the app, only the player whose turn it is looks.</p>
   </div>
-  <div class="hill"></div>
 </section>
 
 <section class="promises" aria-label="Our promises">
@@ -53,15 +65,15 @@
       <h2>How a turn works</h2>
       <ol class="turn">
         <li><b>Surprise!</b> or <b>Pick</b>. A picture appears, just for the player whose turn it is.</li>
-        <li><b>Hide!</b> The garage door rolls down over it.</li>
-        <li>Describe it, but don't say what it is. Hold <b>Peek</b> for a quick look, and the door shuts again when you let go.</li>
-        <li><b>Got it!</b> The door flies up, the stars burst out, and whoever guessed wins a star.</li>
+        <li><b>Hide!</b> The van's stripy blind pulls down over it.</li>
+        <li>Describe it, but don't say what it is. Hold <b>Peek</b> for a quick look, and the blind drops again when you let go.</li>
+        <li><b>Got it!</b> The blind flies up, the stars burst out, and whoever guessed wins a star.</li>
         <li>Nobody got it? <b>Show me</b> reveals it, with no star.</li>
       </ol>
     </div>
     <div>
       <h2>Twelve animals to be</h2>
-      <p>Each player picks an animal and, if they like, a name. Their animal looks out of the garage window on their turn, and the sky turns their colour.</p>
+      <p>Each player picks an animal and, if they like, a name. On their turn, their animal drives the camper van, and the van turns their colour.</p>
       <ul class="animals" aria-label="The animals: fox, bear, panda, rabbit, lion, tiger, dog, cat, frog, penguin, unicorn and koala"></ul>
     </div>
   </div>
@@ -79,7 +91,7 @@
   </div>
 </section>
 
-<div class="sunrise" aria-hidden="true"></div>
+<div class="road thin" aria-hidden="true"></div>
 
 <section class="answers light">
   <div class="wrap">

@@ -1,31 +1,19 @@
 const $ = (id) => document.getElementById(id);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Stars, in the same places as the app draws them.
-for (const sky of document.querySelectorAll(".stars")) {
-  for (let i = 0; i < 40; i++) {
-    const star = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    star.setAttribute("cx", (((i * 73 + 19) % 101) / 101) * 100 + "%");
-    star.setAttribute("cy", (((i * 47 + 11) % 97) / 97) * 78 + "%");
-    star.setAttribute("r", (i % 3) * 0.5 + 0.8);
-    star.setAttribute("fill", "#ffffffb0");
-    sky.append(star);
-  }
-}
-
-// The garage: the same steps as the app, with three players.
+// The van: the same steps as the app, with three players.
 const pictures = [
   ["pizza", "pizza"], ["giraffe", "giraffe"], ["rocket", "rocket"], ["dinosaur", "dinosaur"],
   ["ice-cream", "ice cream"], ["penguin", "penguin"], ["tractor", "tractor"], ["rainbow", "rainbow"],
   ["unicorn", "unicorn"], ["snowman", "snowman"],
 ];
 const players = [
-  { name: "Fox", pic: "avatar-fox", colour: "#6b45c2", roof: "#9d7bf0" },
-  { name: "Panda", pic: "avatar-panda", colour: "#007378", roof: "#2ea1a5" },
-  { name: "Unicorn", pic: "avatar-unicorn", colour: "#2161c7", roof: "#5a8ff0" },
+  { name: "Fox", pic: "avatar-fox", colour: "#6b45c2", light: "#9b7af0" },
+  { name: "Panda", pic: "avatar-panda", colour: "#007378", light: "#2ea1a5" },
+  { name: "Unicorn", pic: "avatar-unicorn", colour: "#2161c7", light: "#5a8ff0" },
 ];
 let turn = 0, step = "ready", picture = -1;
-const door = $("door"), scene = $("top");
+const door = $("blind"), scene = $("top");
 
 function show(index) {
   picture = index;
@@ -44,8 +32,8 @@ function go(next) {
   step = next;
   const p = players[turn];
   scene.style.setProperty("--player", p.colour);
-  document.querySelector(".roof").style.setProperty("--roof", p.roof);
-  document.querySelector(".window img").src = `pics/${p.pic}.svg`;
+  scene.style.setProperty("--vanlight", p.light);
+  $("driver").src = `pics/${p.pic}.svg`;
   door.classList.toggle("up", step === "looking" || step === "shown");
   door.classList.remove("peek");
   $("sign").textContent = step === "hidden" ? "shh" : "?";
@@ -75,7 +63,7 @@ function go(next) {
   if (step === "shown") add("Next!", true, () => { turn = (turn + 1) % players.length; go("ready"); });
 }
 
-// Hold to lift the door. It shuts when the finger lets go or slides off.
+// Hold to lift the blind. It drops when the finger lets go or slides off.
 function peekButton(button) {
   const up = () => { door.classList.add("peek"); button.classList.add("held"); };
   const down = () => { door.classList.remove("peek"); button.classList.remove("held"); };
@@ -128,7 +116,7 @@ function celebrate() {
   requestAnimationFrame(frame);
 }
 
-// The door shuts if the page is hidden, as the app does.
+// The blind drops if the page is hidden, as the app does.
 document.addEventListener("visibilitychange", () => door.classList.remove("peek"));
 
 show(0);
