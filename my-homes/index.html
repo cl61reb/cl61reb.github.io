@@ -8,7 +8,8 @@
 <title>My Homes: how many sleeps until they swap?</title>
 <meta name="description" content="A gentle iPhone and iPad app that shows children with two homes whose house it is tonight. No tracking, no adverts, pay once.">
 <meta name="theme-color" content="#121238">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121238'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ffe89e'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +17,7 @@
 <section class="tonight" id="tonight">
   <svg class="stars" aria-hidden="true"></svg>
   <div class="wrap">
-    <p class="brand">My Homes, coming soon to iPhone and iPad</p>
+    <p class="brand"><img src="icon-192.png" alt="" width="56" height="56">My Homes, coming soon to iPhone and iPad</p>
     <h1>Whose house tonight?</h1>
     <p class="lead">For children with two homes, My Homes answers the question in one picture: where they are sleeping, and how many sleeps until they swap.</p>
     <div class="moonbox">
@@ -54,6 +55,7 @@
         <dt>"How many more sleeps?"</dt><dd>The moon counts down a night at a time, in the app and on the Home Screen.</dd>
         <dt>"What does it say?"</dt><dd>One tap reads it aloud, for children who aren't reading yet.</dd>
         <dt>"Is it my birthday soon?"</dt><dd>They can swipe to birthdays, holidays and Christmas, and see whose house they'll be at.</dd>
+        <dt>"Can my birthday go on my Home Screen?"</dt><dd>Yes. Each widget can count the sleeps at this house, or down to one special day, such as a birthday or Christmas. They can have one of each.</dd>
         <dt>"Is it tomorrow?"</dt><dd>If you'd like it to, a gentle message says so the evening before a swap, so it's never a surprise.</dd>
       </dl>
     </div>
@@ -80,9 +82,11 @@
       <li><h3>Name the two homes</h3><p>Mum and Dad, Mummy and Mama, Daddy and Nana. Use whatever your child says, and give each home a friendly picture.</p>
         <div class="names"><span><b>🦊</b>Mum's</span><span><b>🐻</b>Dad's</span></div></li>
       <li><h3>Choose your pattern</h3><p>Nine common patterns are ready to go, or you can tap out your own.</p>
-        <div class="strip-name">A week each</div><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i></div><div class="strip-name">5, 5, 2, 2</div><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i></i><i></i><i class=d></i><i class=d></i></div><div class="strip-name">Every other weekend</div><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=d></i><i class=d></i></div></li>
+        <div class="strip-name">A week each</div><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i></div><div class="strip-name">5, 5, 2, 2</div><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i class=d></i><i></i><i></i><i class=d></i><i class=d></i></div><div class="strip-name">Every other weekend</div><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=d></i><i class=d></i><i></i></div></li>
       <li><h3>Swap a night when life happens</h3><p>Tap any night to move it, or move a whole holiday at once. The countdown changes to match.</p>
         <div class="swap" role="img" aria-label="A week of nights with one swapped to the other home"><span>🐻</span><span>🐻</span><span class="m">🦊</span><span>🐻</span><span>🐻</span><span>🐻</span><span>🐻</span></div></li>
+      <li><h3>Add the days that matter</h3><p>Birthdays, holidays, a trip to Nana's. Christmas, Easter, Mother's Day, Father's Day and more are a tap away, or add your own, once or every year. Your child swipes to each one and sees whose house they'll wake up at.</p>
+        <div class="days" role="img" aria-label="Three special days: 9 sleeps until My birthday, 15 sleeps until the Beach holiday, 1 sleep until Christmas Day"><span><b>🎄</b>Christmas Day<i>1 sleep</i></span><span><b>🎂</b>My birthday<i>9 sleeps</i></span><span><b>🏖️</b>Beach holiday<i>15 sleeps</i></span></div></li>
     </ol>
   </div>
 </section>
@@ -108,6 +112,7 @@
     <details><summary>When can I get it?</summary><p>It's being finished now for iPhone and iPad. The App Store link will appear here when it's ready.</p></details>
     <details><summary>Does the other parent need it too?</summary><p>No. It's useful with just one of you setting it up. If your child has a device at each home, each one is set up separately, so a swap needs changing on both.</p></details>
     <details><summary>What happens after 14 days?</summary><p>Nothing is charged automatically. Your child can still see their sleeps and any special days you've added. Changing the schedule, adding special days and using the widgets need the one payment of 99p.</p></details>
+    <details><summary>Which special days can I add?</summary><p>Any you like. Christmas, New Year, Valentine's Day, Mother's Day, Easter, Father's Day, Halloween and Bonfire Night are ready to add with one tap, using the UK dates. You can add your own too, such as a birthday or a holiday, either once or every year. Your child sees the next six, and you can choose whether each one shows whose house they'll be at.</p></details>
     <details><summary>What if my children have different schedules?</summary><p>Each device holds one schedule, so children who follow the same pattern can share, and children who don't will need a device each.</p></details>
     <details><summary>Which ages is it for?</summary><p>It suits children from about 4 to 9. Younger ones can use the pictures and the voice, and older ones can read it themselves.</p></details>
     <details><summary>How do I get help?</summary><p>Email us and a real person will reply. The address will be added here before launch.</p></details>
