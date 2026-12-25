@@ -41,7 +41,7 @@ function go(next) {
   const words = {
     ready: `${p.name}'s turn!`,
     looking: `Only ${p.name} looks!`,
-    hidden: "Describe it. Don't say it!",
+    hidden: "Ask yes or no questions!",
     shown: `Got it! It's ${pictures[picture]?.[1]}.`,
   };
   $("say").textContent = words[step];
