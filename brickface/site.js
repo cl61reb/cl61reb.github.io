@@ -1,5 +1,5 @@
-/* Brickface helpers: draws made up portraits, turns them into a 48 x 48 grid
-   of the five brick colours, and paints studs. No photos of real people are used. */
+/* Brickface helpers: draws made up portraits for the gift ideas, turns them into a 48 x 48 grid
+   of the five brick colours, and paints real looking studs. The real mosaics are pictures in img/. */
 const BF = (() => {
   const PAL = [[5,19,29],[108,110,104],[160,165,169],[242,205,55],[255,255,255]];
   const NAMES = ['black','dark grey','light grey','yellow','white'];
@@ -104,28 +104,59 @@ const BF = (() => {
   }
   const grid = kind => sample(kind, 48, false);
 
-  /* One plate with its stud, like the app's StudPainter. */
-  function stud(ctx, x, y, w, c, flat) {
-    const col = PAL[c]; ctx.fillStyle = css(col); ctx.fillRect(x, y, w + .5, w + .5);
-    if (flat) return;
-    if (w >= 6) {
-      const e = Math.max(.5, w * .05);
-      ctx.fillStyle = css(shade(col, -.28)); ctx.fillRect(x, y + w - e, w, e); ctx.fillRect(x + w - e, y, e, w);
-      ctx.fillStyle = css(shade(col, .18)); ctx.fillRect(x, y, w, e); ctx.fillRect(x, y, e, w);
+  /* One plate with its stud, drawn the same way as the app's StudArt: light from the top left,
+     a bevelled plate with a fine gap, a soft shadow under the stud, a lit and shaded rim and a plastic
+     sheen. Each colour is drawn once per size and then copied, which keeps big mosaics quick. */
+  const LIGHT = [.22, .22, .30, .42, 0], SHADE = [.55, .32, .26, .22, .17], GLOSS = [.42, .36, .46, .55, .9];
+  const PLASTIC = [[5,19,29],[108,110,104],[160,165,169],[242,205,55],[248,247,244]];
+  const studCache = {};
+  const W = a => `rgba(255,255,255,${Math.max(0, Math.min(1, a))})`, K = a => `rgba(0,0,0,${Math.max(0, Math.min(1, a))})`;
+  function lin(ctx, x0, y0, x1, y1, stops) { const g = ctx.createLinearGradient(x0, y0, x1, y1); stops.forEach(([p, c]) => g.addColorStop(p, c)); return g; }
+  function studImage(c, px) {
+    const key = c + ':' + px; if (studCache[key]) return studCache[key];
+    const cv = document.createElement('canvas'); cv.width = cv.height = px; const ctx = cv.getContext('2d'), s = px;
+    const base = css(PLASTIC[c]), light = LIGHT[c], shd = SHADE[c], gloss = GLOSS[c];
+    ctx.fillStyle = base; ctx.fillRect(0, 0, s, s);
+    ctx.fillStyle = lin(ctx, 0, 0, s, s, [[0, W(light * .3)], [.5, W(0)], [1, K(shd * .3)]]); ctx.fillRect(0, 0, s, s);
+    const b = Math.max(.6, s * .042);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(s, 0); ctx.lineTo(s - b, b); ctx.lineTo(b, b); ctx.lineTo(b, s - b); ctx.lineTo(0, s); ctx.closePath();
+    ctx.fillStyle = c === 4 ? W(.7) : W(light * .75 + .06); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(s, s); ctx.lineTo(0, s); ctx.lineTo(b, s - b); ctx.lineTo(s - b, s - b); ctx.lineTo(s - b, b); ctx.closePath();
+    ctx.fillStyle = K(shd * .75 + .04); ctx.fill();
+    const g = Math.max(.5, s * .02); ctx.fillStyle = K(.3 + shd * .35); ctx.fillRect(0, s - g, s, g); ctx.fillRect(s - g, 0, g, s);
+    const cx = s / 2, cy = s / 2, R = s * .305;
+    const circle = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); };
+    ctx.save(); ctx.shadowColor = K(.3 + shd * .4); ctx.shadowBlur = Math.max(.8, s * .08); ctx.shadowOffsetX = s * .04; ctx.shadowOffsetY = s * .06;
+    circle(cx, cy, R); ctx.fillStyle = base; ctx.fill(); ctx.restore();
+    ctx.save(); circle(cx, cy, R); ctx.clip(); ctx.fillStyle = base; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    ctx.fillStyle = lin(ctx, cx - R, cy - R, cx + R, cy + R, [[0, W(light * .9 + .04)], [.42, W(0)], [1, K(shd * 1.15 + .05)]]); ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); ctx.restore();
+    const rt = R * .82, tx = cx - R * .07, ty = cy - R * .09;
+    ctx.save(); circle(tx, ty, rt); ctx.clip(); ctx.fillStyle = base; ctx.fillRect(tx - rt, ty - rt, 2 * rt, 2 * rt);
+    ctx.fillStyle = lin(ctx, tx - rt, ty - rt, tx + rt, ty + rt, [[0, W(light * .45)], [.6, W(0)], [1, K(shd * .35)]]); ctx.fillRect(tx - rt, ty - rt, 2 * rt, 2 * rt);
+    const hx = tx - rt * .38, hy = ty - rt * .42, rg = ctx.createRadialGradient(hx, hy, 0, hx, hy, rt * .9);
+    rg.addColorStop(0, W(gloss * .55)); rg.addColorStop(.45, W(gloss * .18)); rg.addColorStop(1, W(0)); ctx.fillStyle = rg; ctx.fillRect(tx - rt, ty - rt, 2 * rt, 2 * rt); ctx.restore();
+    const lw = Math.max(.6, s * .024);
+    ctx.save(); ctx.beginPath(); ctx.arc(tx, ty, rt + lw / 2, 0, Math.PI * 2); ctx.arc(tx, ty, Math.max(0, rt - lw / 2), 0, Math.PI * 2, true); ctx.clip();
+    ctx.fillStyle = lin(ctx, tx - rt, ty - rt, tx + rt, ty + rt, [[0, W(Math.min(.9, light + .3))], [.5, W(0)], [1, K(.22 + shd * .5)]]); ctx.fillRect(tx - rt - lw, ty - rt - lw, 2 * rt + 2 * lw, 2 * rt + 2 * lw); ctx.restore();
+    if (s >= 20) {
+      const gx = tx - rt * .55 + rt * .126, gy = ty - rt * .55 + rt * .104;
+      ctx.save(); ctx.translate(gx, gy); ctx.rotate(-Math.PI / 4); ctx.beginPath(); ctx.ellipse(0, 0, rt * .21, rt * .13, 0, 0, Math.PI * 2); ctx.clip();
+      const gg = ctx.createRadialGradient(0, 0, 0, 0, 0, rt * .25); gg.addColorStop(0, W(gloss * .75)); gg.addColorStop(1, W(0)); ctx.fillStyle = gg; ctx.fillRect(-rt, -rt, 2 * rt, 2 * rt); ctx.restore();
     }
-    const r = w * .32, cx = x + w / 2, cy = y + w / 2;
-    ell(ctx, cx + w * .05, cy + w * .07, r, r, css(shade(col, -.35)));
-    if (w >= 10) {
-      const g = ctx.createRadialGradient(cx - r * .4, cy - r * .4, r * .1, cx - r * .4, cy - r * .4, r * 1.2);
-      g.addColorStop(0, css(shade(col, .3))); g.addColorStop(1, css(shade(col, -.06)));
-      ell(ctx, cx, cy, r, r, g);
-    } else ell(ctx, cx, cy, r, r, css(shade(col, .08)));
+    return (studCache[key] = cv);
+  }
+  const SIZES = [12, 16, 24, 32, 48, 64, 96, 128];
+  const studSize = px => SIZES.find(v => v >= px) || 128;
+  function stud(ctx, x, y, w, c, flat) {
+    if (flat) { ctx.fillStyle = css(PAL[c]); ctx.fillRect(x, y, w + .5, w + .5); return; }
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    ctx.drawImage(studImage(c, studSize(w * dpr)), x, y, w, w);
   }
   /* Size a canvas to its CSS box at device resolution and return the context and CSS size. */
   function fit(cv) {
     const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), w = Math.max(10, r.width), h = Math.max(10, r.height || r.width);
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    const ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx, w, h };
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx, w, h };
   }
   /* Paint a grid (array of colour numbers, n wide) to fill a canvas. */
   function draw(cv, g, n, opt = {}) {
@@ -143,14 +174,14 @@ const BF = (() => {
     if (reduce) return;
     for (let i = 0; i < 28; i++) {
       const s = document.createElement('i'); s.className = 'bit';
-      const c = PAL[[3, 4, 3, 2, 0][i % 5]];
-      s.style.cssText = `position:absolute;left:50%;top:40%;width:12px;height:12px;border-radius:3px;background:${css(c)};box-shadow:inset 0 -2px 0 #0003;pointer-events:none;z-index:5`;
+      const c = [3, 4, 3, 2, 0][i % 5];
+      s.style.cssText = `position:absolute;left:50%;top:40%;width:14px;height:14px;background:url(${studImage(c, 32).toDataURL()}) 0 0/100% 100%;pointer-events:none;z-index:5`;
       host.appendChild(s);
       const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 140;
       s.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 60}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => s.remove();
     }
   }
-  return { PAL, NAMES, reduce, css, shade, paint, sample, grid, stud, fit, draw, section, runs, words, counts, commas, confetti };
+  return { PAL, NAMES, reduce, css, shade, paint, sample, grid, stud, studImage, fit, draw, section, runs, words, counts, commas, confetti };
 })();
 
 /* The page: paints the drawn portraits, the colour bars and the Row by Row strip. */
@@ -166,9 +197,11 @@ const BF = (() => {
     if (meta) meta.textContent = `2,304 pieces. Mostly ${BF.NAMES[top[1]]} (${BF.commas(top[0])}).`;
   });
 
-  /* Row by Row strip: section B2 of the drawn gran filling up a row at a time. */
+  /* Row by Row strip: section B2 of the real yellow mosaic filling up a row at a time.
+     K black, D dark grey, L light grey, Y yellow, W white, read from the app's own mosaic. */
   const strip = $('strip');
-  const sec = BF.section(BF.grid('gran'), 1, 1);
+  const B2 = 'LWDKKDKKLLWWWLLWDLKKKDDDDYWLYLWLLLKKKKDDLLLDDLLLDDKKKKLWWLDKKYLLDKKKDWWWDDKKKLWWDDLYLWWWLLLWYWWLDKDWWWWWDDDKLWWLDKKLWWWLWLDLLLDKDKDLWWLWYDWDKLDDKDDYWWWYLYWLKKKLKDKLWYWLYYYDLLDKKKKWWLWWLYWKDKLYLKKWWWWYWWDYWWWWLDKLWWWWYLDWWWWWKDKLWWWWDLWWWWWWLKKKWWWWLYWWWWWW';
+  const sec = [...B2].map(ch => 'KDLYW'.indexOf(ch));
   if (strip) {
     strip.innerHTML = [3, 6, 9, 12, 16].map(r => r < 16
       ? `<li class="cell"><canvas data-upto="${r}" aria-hidden="true"></canvas><b>Row ${r}</b><span>${BF.words(sec.slice((r - 1) * 16, r * 16))}</span></li>`
@@ -181,8 +214,8 @@ const BF = (() => {
       for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
         if (y < up) BF.stud(ctx, x * cell, y * cell, cell, sec[y * 16 + x]);
         else {
-          ctx.fillStyle = '#f1ece2'; ctx.fillRect(x * cell, y * cell, cell + .5, cell + .5);
-          ctx.fillStyle = '#e2dacb'; ctx.beginPath(); ctx.arc(x * cell + cell / 2, y * cell + cell / 2, cell * .3, 0, 7); ctx.fill();
+          ctx.fillStyle = '#f1eee8'; ctx.fillRect(x * cell, y * cell, cell + .5, cell + .5);
+          ctx.fillStyle = '#e3ddd3'; ctx.beginPath(); ctx.arc(x * cell + cell / 2, y * cell + cell / 2, cell * .3, 0, 7); ctx.fill();
         }
       }
       if (up < 16) {
@@ -193,6 +226,7 @@ const BF = (() => {
   }
   function paintAll() {
     document.querySelectorAll('canvas[data-kind]').forEach(c => BF.draw(c, BF.grid(c.dataset.kind), 48));
+    document.querySelectorAll('canvas[data-stud]').forEach(c => { const { ctx, w } = BF.fit(c); BF.stud(ctx, 0, 0, w, +c.dataset.stud); });
     paintStrip();
   }
   paintAll();

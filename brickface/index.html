@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brickface: Mosaic Builder</title>
 <meta name="description" content="Turn a favourite photo into a 48 × 48 stud brick mosaic in five colours, with a free printable guide and Row by Row to build it one row at a time. For iPhone and iPad.">
-<meta name="theme-color" content="#f6f0e4">
+<meta name="theme-color" content="#f5f2ec">
 <link rel="canonical" href="https://cl61reb.github.io/brickface/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brickface">
 <meta property="og:title" content="Brickface: Mosaic Builder">
@@ -18,7 +17,7 @@
 <meta property="og:image" content="https://cl61reb.github.io/brickface/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Drawn brick mosaic portraits of a grandmother, a dog and a cat, in black, greys, yellow and white">
+<meta property="og:image:alt" content="Three brick mosaic portraits made with Brickface, framed on a gallery wall, in black, greys, yellow and white">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
@@ -43,23 +42,32 @@
       <div class="cta"><a class="btn" href="#gifts">See gift ideas</a><p class="soon">Coming soon to the App Store</p></div>
       <ul class="facts"><li>iPhone and iPad</li><li>iOS 18 or later</li><li>UK App Store</li></ul>
     </div>
-    <div class="wall" role="img" aria-label="Drawn brick mosaics in frames on a wall: a dog, a grandmother with glasses, a cat, and a couple on a shelf">
+    <div class="wall">
       <div class="rail"></div>
-      <div class="hang" style="left:4%;top:27%;width:28%;--wire:66px"><div class="frame oak"><div class="mat"><canvas data-kind="dog"></canvas></div></div></div>
-      <div class="hang" style="left:34%;top:15%;width:38%;--wire:38px"><div class="frame"><div class="mat"><canvas data-kind="gran"></canvas></div></div></div>
-      <div class="hang" style="left:76%;top:25%;width:20%;--wire:58px"><div class="frame white"><div class="mat"><canvas data-kind="cat"></canvas></div></div></div>
-      <div class="shelf"></div>
-      <div class="lean" style="left:66%;width:22%"><div class="frame white"><div class="mat"><canvas data-kind="couple"></canvas></div></div></div>
-      <div class="label" style="left:40%;top:63%"><b>Gran, in bricks</b>48 × 48 studs in five colours</div>
+      <div class="hang" style="left:5%;top:30%;width:25%;--wire:64px;--tilt:20deg"><div class="frame white"><div class="mat"><img src="img/mosaic-1-960.webp" srcset="img/mosaic-1-480.webp 480w, img/mosaic-1-960.webp 960w" sizes="(max-width: 960px) 25vw, 160px" width="960" height="960" alt="A brick mosaic portrait made with Brickface, in greys, white and touches of yellow on a light grey background" decoding="async"></div></div></div>
+      <div class="hang" style="left:33%;top:17%;width:38%;--wire:42px;--tilt:24deg"><div class="frame"><div class="mat"><img src="img/mosaic-6-960.webp" srcset="img/mosaic-6-480.webp 480w, img/mosaic-6-960.webp 960w" sizes="(max-width: 960px) 38vw, 260px" width="960" height="960" alt="A brick mosaic portrait made with Brickface, mostly grey and white studs on a yellow background" decoding="async"></div></div></div>
+      <div class="hang" style="left:74%;top:28%;width:21%;--wire:56px;--tilt:20deg"><div class="frame oak"><div class="mat"><img src="img/mosaic-3-960.webp" srcset="img/mosaic-3-480.webp 480w, img/mosaic-3-960.webp 960w" sizes="(max-width: 960px) 21vw, 140px" width="960" height="960" alt="A close up brick mosaic made with Brickface, in black, greys, white and a little yellow" decoding="async"></div></div></div>
+      <div class="label" style="left:44%;top:69%"><b>Made with Brickface</b>48 × 48 studs in five colours</div>
     </div>
   </section>
 
   <section class="promises" aria-label="Our promises">
-    <div><span class="dot" style="background:var(--yellow)"></span><h2>Photos stay private</h2><p>Everything happens on your iPhone or iPad. No account, no adverts, no tracking. Your photos never leave the device.</p></div>
-    <div><span class="dot" style="background:var(--dg)"></span><h2>Never lose your place</h2><p>Row by Row tells you what goes in the next row, ticks it off and remembers where you stopped, however long the break.</p></div>
-    <div><span class="dot" style="background:var(--black)"></span><h2>Pay once, if you like</h2><p>Mosaics and the printable guide are free. Row by Row for every section is £4.99 once. Never a subscription.</p></div>
+    <div><canvas class="dot" data-stud="3" aria-hidden="true"></canvas><h2>Photos stay private</h2><p>Everything happens on your iPhone or iPad. No account, no adverts, no tracking. Your photos never leave the device.</p></div>
+    <div><canvas class="dot" data-stud="1" aria-hidden="true"></canvas><h2>Never lose your place</h2><p>Row by Row tells you what goes in the next row, ticks it off and remembers where you stopped, however long the break.</p></div>
+    <div><canvas class="dot" data-stud="0" aria-hidden="true"></canvas><h2>Pay once, if you like</h2><p>Mosaics and the printable guide are free. Row by Row for every section is £4.99 once. Never a subscription.</p></div>
   </section>
 </div>
+
+<section class="block white-band" id="made" aria-labelledby="made-title">
+  <div class="wrap">
+    <div class="intro"><p class="eyebrow">Made with Brickface</p><h2 id="made-title">Real mosaics, straight from the app</h2><p>These three came straight out of the app, just as they look on the screen. Each is 2,304 studs in black, dark grey, light grey, yellow and white, ready to print as a guide or build Row by Row.</p></div>
+    <ul class="made">
+      <li><figure><div class="frame white"><div class="mat"><img src="img/mosaic-1-960.webp" srcset="img/mosaic-1-480.webp 480w, img/mosaic-1-960.webp 960w" sizes="(max-width: 600px) 45vw, 340px" width="960" height="960" alt="A brick mosaic portrait made with Brickface, in greys, white and touches of yellow on a light grey background" loading="lazy" decoding="async"></div></div><figcaption><b>Soft and light</b>A light grey background keeps the face bright.</figcaption></figure></li>
+      <li><figure><div class="frame"><div class="mat"><img src="img/mosaic-6-960.webp" srcset="img/mosaic-6-480.webp 480w, img/mosaic-6-960.webp 960w" sizes="(max-width: 600px) 78vw, 400px" width="960" height="960" alt="A brick mosaic portrait made with Brickface, mostly grey and white studs on a yellow background" loading="lazy" decoding="async"></div></div><figcaption><b>On yellow</b>The background swapped for one colour makes the portrait stand out.</figcaption></figure></li>
+      <li><figure><div class="frame oak"><div class="mat"><img src="img/mosaic-3-960.webp" srcset="img/mosaic-3-480.webp 480w, img/mosaic-3-960.webp 960w" sizes="(max-width: 600px) 45vw, 340px" width="960" height="960" alt="A close up brick mosaic made with Brickface, in black, greys, white and a little yellow" loading="lazy" decoding="async"></div></div><figcaption><b>Up close</b>A tight crop turns a photo into something bold and graphic.</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
 
 <section class="block" id="gifts" aria-labelledby="gifts-title">
   <div class="wrap">
@@ -88,8 +96,8 @@
 <section class="block" id="rows" aria-labelledby="rows-title">
   <div class="wrap">
     <div class="intro"><p class="eyebrow">Row by Row</p><h2 id="rows-title">One row at a time, never a giant chart</h2><p>Each mosaic is split into a 3 × 3 map of nine sections, A1 to C3, each 16 × 16 studs. Open a section and Brickface spells it out a row at a time, such as "Row 5: 3 white, 2 yellow, 6 black". Tick off studs as you go, and finish each section with a little celebration.</p></div>
-    <ol class="strip" id="strip" aria-label="Section B2 of the drawn grandmother, built row by row"></ol>
-    <div class="arrowline"><span class="map" aria-hidden="true"><i class="a1"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span><p style="margin:0">This is section B2, the middle of Gran's face. <strong style="color:var(--ink)">Section A1, the top left corner, is always free</strong>, so anyone can try Row by Row properly.</p></div>
+    <ol class="strip" id="strip" aria-label="Section B2 of the yellow mosaic above, built row by row"></ol>
+    <div class="arrowline"><span class="map" aria-hidden="true"><i class="a1"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span><p style="margin:0">This is section B2, the middle of the face in the yellow mosaic above. <strong style="color:var(--ink)">Section A1, the top left corner, is always free</strong>, so anyone can try Row by Row properly.</p></div>
   </div>
 </section>
 
