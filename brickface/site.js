@@ -189,8 +189,9 @@ const BF = (() => {
   const $ = id => document.getElementById(id);
 
   /* Colour bars and piece counts under each gift idea. */
-  document.querySelectorAll('[data-bar]').forEach(bar => {
-    const n = BF.counts(BF.grid(bar.dataset.bar));
+  document.querySelectorAll('[data-bar], [data-counts]').forEach(bar => {
+    // Real mosaics carry their own counts; drawn ones are counted from their grid.
+    const n = bar.dataset.counts ? bar.dataset.counts.split(',').map(Number) : BF.counts(BF.grid(bar.dataset.bar));
     bar.innerHTML = n.map((v, i) => `<i style="width:${v / 23.04}%;background:${BF.css(BF.PAL[i])}"></i>`).join('');
     const top = n.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0])[0];
     const meta = bar.nextElementSibling;
