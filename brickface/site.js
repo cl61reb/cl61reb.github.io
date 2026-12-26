@@ -198,11 +198,10 @@ const BF = (() => {
     if (meta) meta.textContent = `2,304 pieces. Mostly ${BF.NAMES[top[1]]} (${BF.commas(top[0])}).`;
   });
 
-  /* Row by Row strip: section B2 of her phone made tabby cat mosaic (shown nowhere else on the page)
-     filling up a row at a time. K black, D dark grey, L light grey, Y yellow, W white, from the read grid. */
+  /* Row by Row strip: section B2 of the drawn sample Gran (not a real mosaic, and not shown anywhere
+     else on the page) filling up a row at a time. */
   const strip = $('strip');
-  const B2 = 'LLLDDDLLKDLLDDKKLLLLDLLLKDLLLDDDLLLDDDDLDDLLDLDDDKDDKKKDLLLDDDDDLKLDDKKKDYLLDLDDLDDDDKDDKYYLLDLDLLKKDDDKKLWLLLDDDLLKKKKKKDYYLLLDDKDLDDKDKDLYYLLLDDDKDDYYDDDLYLLLDDDDKDDLDDDYYLLLKDKDDDDDDDDLLLYYKKDDDDDLDDDLLYYLYLLDDLDLDDDDLLYLYYLLLLDLLYLDLLYLLLLLLDDDYYYLLLLL';
-  const sec = [...B2].map(ch => 'KDLYW'.indexOf(ch));
+  const sec = BF.section(BF.grid('gran'), 1, 1);
   if (strip) {
     strip.innerHTML = [3, 6, 9, 12, 16].map(r => r < 16
       ? `<li class="cell"><canvas data-upto="${r}" aria-hidden="true"></canvas><b>Row ${r}</b><span>${BF.words(sec.slice((r - 1) * 16, r * 16))}</span></li>`
@@ -227,7 +226,6 @@ const BF = (() => {
   }
   function paintAll() {
     document.querySelectorAll('canvas[data-kind]').forEach(c => BF.draw(c, BF.grid(c.dataset.kind), 48));
-    document.querySelectorAll('canvas[data-row]').forEach(c => { const { ctx, h } = BF.fit(c); c.dataset.row.split(',').forEach((v, i) => BF.stud(ctx, i * h, 0, h, +v)); });
     document.querySelectorAll('canvas[data-stud]').forEach(c => { const { ctx, w } = BF.fit(c); BF.stud(ctx, 0, 0, w, +c.dataset.stud); });
     paintStrip();
   }
